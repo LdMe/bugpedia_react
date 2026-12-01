@@ -1,0 +1,204 @@
+{
+    "data": [
+        {
+            "_id": "6b096ad92765fa828486b7d3",
+            "name": "El Estilo Invisible",
+            "description": "He añadido una clase en el CSS pero no se aplica, y en las herramientas del navegador aparece tachada.",
+            "technologies": [
+                "css",
+                "html"
+            ],
+            "dangerLevel": 1,
+            
+            "solutions": [],
+            "createdAt": "2026-11-26T11:34:49.255Z",
+            "updatedAt": "2026-11-26T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7d2",
+            "name": "El Mongo Inalcanzable",
+            "errorMessage": "MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017",
+            "description": "La API arranca dentro de Docker pero no conecta con Mongo, y eso que el contenedor de Mongo está levantado.",
+            "technologies": [
+                "mongodb",
+                "node"
+            ],
+            "dangerLevel": 4,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c6",
+                "username": "carlos"
+            },
+            "solutions": [],
+            "createdAt": "2026-11-25T11:34:49.255Z",
+            "updatedAt": "2026-11-25T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7d1",
+            "name": "El Push Rechazado",
+            "errorMessage": "! [rejected] main -> main (fetch first)",
+            "description": "No me deja hacer git push: dice que el remoto tiene cambios que yo no tengo.",
+            "technologies": [
+                "git"
+            ],
+            "dangerLevel": 2,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c5",
+                "username": "bea"
+            },
+            "solutions": [
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c3",
+                        "username": "profe"
+                    },
+                    "_id": "6b096ad92765fa828486b7cc",
+                    "text": "Trae primero los cambios del remoto con git pull --rebase, resuelve los conflictos si los hay y vuelve a hacer push.",
+                    "code": "git pull --rebase\ngit push",
+                    "verified": true,
+                    "createdAt": "2026-11-26T11:34:49.255Z",
+                    "updatedAt": "2026-11-26T11:34:49.255Z"
+                }
+            ],
+            "createdAt": "2026-11-24T11:34:49.255Z",
+            "updatedAt": "2026-11-24T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7d0",
+            "name": "El Await Olvidado",
+            "errorMessage": "Promise { <pending> }",
+            "description": "Al hacer console.log del resultado de la consulta sale una promesa en vez de los datos.",
+            "code": "const bugs = BugModel.find();\nconsole.log(bugs);",
+            "technologies": [
+                "javascript",
+                "node",
+                "mongodb"
+            ],
+            "dangerLevel": 3,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c6",
+                "username": "carlos"
+            },
+            "solutions": [
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c5",
+                        "username": "bea"
+                    },
+                    "_id": "6b096ad92765fa828486b7cb",
+                    "text": "Falta el await: const bugs = await BugModel.find(); (y la función tiene que ser async).",
+                    "verified": false,
+                    "createdAt": "2026-11-25T11:34:49.255Z",
+                    "updatedAt": "2026-11-25T11:34:49.255Z"
+                }
+            ],
+            "createdAt": "2026-11-23T11:34:49.255Z",
+            "updatedAt": "2026-11-23T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7cf",
+            "name": "El Undefined Fantasma",
+            "errorMessage": "TypeError: Cannot read properties of undefined (reading 'map')",
+            "description": "La página se rompe al cargar. Pasa en el primer render, antes de que llegue la respuesta de la API.",
+            "code": "const [bugs, setBugs] = useState();\n...\n{bugs.map((bug) => <BugCard bug={bug} />)}",
+            "technologies": [
+                "react",
+                "javascript"
+            ],
+            "dangerLevel": 3,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c5",
+                "username": "bea"
+            },
+            "solutions": [
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c4",
+                        "username": "ana"
+                    },
+                    "_id": "6b096ad92765fa828486b7ca",
+                    "text": "Inicializa el estado con un array vacío: useState([]). En el primer render todavía no hay datos.",
+                    "code": "const [bugs, setBugs] = useState([]);",
+                    "verified": true,
+                    "createdAt": "2026-11-24T11:34:49.255Z",
+                    "updatedAt": "2026-11-24T11:34:49.255Z"
+                }
+            ],
+            "createdAt": "2026-11-22T11:34:49.255Z",
+            "updatedAt": "2026-11-22T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7ce",
+            "name": "El Puerto Okupa",
+            "errorMessage": "Error: listen EADDRINUSE: address already in use :::3000",
+            "description": "Al arrancar la API dice que el puerto 3000 está ocupado, aunque no tengo nada abierto.",
+            "technologies": [
+                "node",
+                "express"
+            ],
+            "dangerLevel": 2,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c4",
+                "username": "ana"
+            },
+            "solutions": [
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c6",
+                        "username": "carlos"
+                    },
+                    "_id": "6b096ad92765fa828486b7c8",
+                    "text": "Hay otro proceso usando el puerto. En Mac o Linux: lsof -i :3000 para ver el PID y kill -9 <PID>.",
+                    "code": "lsof -i :3000\nkill -9 <PID>",
+                    "verified": false,
+                    "createdAt": "2026-11-22T11:34:49.255Z",
+                    "updatedAt": "2026-11-22T11:34:49.255Z"
+                },
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c4",
+                        "username": "ana"
+                    },
+                    "_id": "6b096ad92765fa828486b7c9",
+                    "text": "Si no lo encuentras, cambia el puerto de la API en el .env y en el docker-compose.",
+                    "verified": false,
+                    "createdAt": "2026-11-23T11:34:49.255Z",
+                    "updatedAt": "2026-11-23T11:34:49.255Z"
+                }
+            ],
+            "createdAt": "2026-11-21T11:34:49.255Z",
+            "updatedAt": "2026-11-21T11:34:49.255Z"
+        },
+        {
+            "_id": "6b096ad92765fa828486b7cd",
+            "name": "El CORS Salvaje",
+            "errorMessage": "Access to fetch at 'http://localhost:3000/api/bugs' from origin 'http://localhost:5173' has been blocked by CORS policy",
+            "description": "El front no puede hablar con la API. En Postman funciona, pero en el navegador no.",
+            "code": "fetch('http://localhost:3000/api/bugs')",
+            "technologies": [
+                "express",
+                "react"
+            ],
+            "dangerLevel": 4,
+            "author": {
+                "_id": "6b096ad92765fa828486b7c4",
+                "username": "ana"
+            },
+            "solutions": [
+                {
+                    "author": {
+                        "id": "6b096ad92765fa828486b7c5",
+                        "username": "bea"
+                    },
+                    "_id": "6b096ad92765fa828486b7c7",
+                    "text": "Instalar el paquete cors en la API y añadir app.use(cors()) antes de las rutas.",
+                    "code": "import cors from \"cors\";\napp.use(cors());",
+                    "verified": true,
+                    "createdAt": "2026-11-21T11:34:49.255Z",
+                    "updatedAt": "2026-11-21T11:34:49.255Z"
+                }
+            ],
+            "createdAt": "2026-11-20T11:34:49.255Z",
+            "updatedAt": "2026-11-20T11:34:49.255Z"
+        }
+    ]
+}
