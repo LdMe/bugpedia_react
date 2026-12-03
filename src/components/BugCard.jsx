@@ -1,17 +1,15 @@
 
 import SolutionsSection from "./SolutionsSection"
-function BugCard({ bug,onDelete }) {
+import { useContext } from "react";
+import { FavoriteContext } from "../context/favoritesContext";
 
+function BugCard({ bug }) {
+    const {isFavorite,toggleFavorite} = useContext(FavoriteContext);
     
-    function handleDelete(){
-        if(confirm("Seguro que quieres borrar el bug?")){
-            onDelete(bug._id)
-        }
-    }
     return (
         <article className="bug__card" key={bug._id}>
             <h3>{bug.name}</h3>
-            <button className="bug__delete" onClick={handleDelete}>Eliminar</button>
+            <button className="bug__delete" onClick={()=>toggleFavorite(bug)}>{isFavorite(bug) ? "Quitar": "Añadir"}</button>
             <p className="bug__description">{bug.description}</p>
             <p className="bug__a">Autor: {bug.author ? bug.author.username : "Desconocido"}</p>
             <p className="bug_technologies_title">Tecnologías</p>
