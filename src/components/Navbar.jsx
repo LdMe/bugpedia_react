@@ -1,31 +1,23 @@
-function Navbar({ page, onPageChange }) {
+import { NavLink } from "react-router"
+function Navbar() {
 
     return (
         <nav>
             <ul>
-                <li
-                    className={`nav-link ${page === "home" ? "selected" : ""}`}
-                    onClick={() => onPageChange("home")}
-                >
+                <li>
+                    <NavLink to="/" className={({isActive}) => isActive ? "nav-link selected": "nav-link"}>
                     Bugs
+                    </NavLink>
                 </li>
-                <li
-                    className={`nav-link ${page === "register" ? "selected" : ""}`}
-                    onClick={() => onPageChange("register")}
-                >
+                <li>
+                    <NavLink to="/registro" className={({isActive}) => isActive ? "nav-link selected": "nav-link"}>
                     Registro
+                    </NavLink>
                 </li>
-                <li
-                    className={`nav-link ${page === "login" ? "selected" : ""}`}
-                    onClick={() => onPageChange("login")}
-                >
-                    Login
-                </li>
-                <li
-                    className={`nav-link ${page === "favorites" ? "selected" : ""}`}
-                    onClick={() => onPageChange("favorites")}
-                >
+                <li>
+                    <NavLink to="/favoritos" className={({isActive}) => isActive ? "nav-link selected": "nav-link"}>
                     Favoritos
+                    </NavLink>
                 </li>
             </ul>
         </nav>

@@ -2,12 +2,13 @@
 import SolutionsSection from "./SolutionsSection"
 import { useContext } from "react";
 import { FavoriteContext } from "../context/favoritesContext";
+import styles from "./BugCard.module.css";
 
 function BugCard({ bug }) {
     const {isFavorite,toggleFavorite} = useContext(FavoriteContext);
     
     return (
-        <article className="bug__card" key={bug._id}>
+        <article className={styles.card} key={bug._id}>
             <h3>{bug.name}</h3>
             <button className="bug__delete" onClick={()=>toggleFavorite(bug)}>{isFavorite(bug) ? "Quitar": "Añadir"}</button>
             <p className="bug__description">{bug.description}</p>

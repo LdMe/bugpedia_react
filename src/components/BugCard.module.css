@@ -1,0 +1,6 @@
+
+
+.card {
+    --accent: #fabada;
+    background-color: var(--accent);
+}

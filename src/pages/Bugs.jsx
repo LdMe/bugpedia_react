@@ -3,44 +3,23 @@ import { consoleLog } from '../services/logService'
 import { fetchBugs } from '../services/apiService'
 import BugCard from '../components/BugCard'
 import BugFilter from '../components/BugFilter'
+import { useLoaderData } from 'react-router'
+
+
+const getBugsFromApi = async () => {
+    const result = await fetchBugs();
+    if (result.error) {
+        consoleLog(result);
+        throw new Response(result.error.message, { status: 500 });
+    } else {
+        return result.data;
+    }
+}
 
 function Bugs() {
-    const [bugs, setBugs] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const bugs = useLoaderData()
     const [query, setQuery] = useState("");
 
-
-    useEffect(() => {
-        const controller = new AbortController();
-        const getBugsFromApi = async () => {
-            const result = await fetchBugs(controller.signal);
-            if (result.error) {
-                consoleLog(result);
-                if (result.error.name !== "AbortError") {
-                    setError(result.error.message);
-                }
-            } else {
-                setBugs(result.data);
-                setError(null);
-            }
-            setLoading(false);
-        }
-        getBugsFromApi();
-
-        return () => controller.abort();
-    }, [])
-
-    if (loading) {
-        return (
-            <p className="loading">Cargando Bugs...</p>
-        )
-    }
-    if (error) {
-        return (
-            <p className="error">Error: {error}</p>
-        )
-    }
     if (bugs.length === 0) {
         return (
             <p className="no_bugs">No hay bugs</p>
@@ -56,7 +35,7 @@ function Bugs() {
         })
     }
 
-   
+
     return (
         <section className="bugs">
             <BugFilter onChange={handleChange} />
@@ -70,3 +49,5 @@ function Bugs() {
 }
 
 export default Bugs
+
+export {getBugsFromApi}

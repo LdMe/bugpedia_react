@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL = "http://localhost:3000/apiasdasd";
 import {consoleLog,consoleError} from "./logService";
 
 
