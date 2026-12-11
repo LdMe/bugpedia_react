@@ -1,0 +1,21 @@
+services:
+  nginx:
+    image: nginx:latest
+    expose:
+      - "80"
+    environment:
+      - VIRTUAL_HOST=bugpedia_react.lafuentedanel.com
+      - LETSENCRYPT_HOST=bugpedia_react.lafuentedanel.com
+      - LETSENCRYPT_EMAIL=admin@lafuentedanel.com
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      ##En caso de que tenga rutass variables o se quiera configurar nginx##
+      - ../nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - proxy
+    restart: unless-stopped
+
+networks:
+  proxy:
+    name: nginx-proxy
+    external: true
