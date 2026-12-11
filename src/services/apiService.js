@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/apiasdasd";
+const API_URL = "https://bugpedia.tbfsb.com/api";
 import {consoleLog,consoleError} from "./logService";
 
 
